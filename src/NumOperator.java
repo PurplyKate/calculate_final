@@ -17,8 +17,8 @@ public class NumOperator {
 
         char operator;
         int operatorIndex = -1;
-        int num1 = 0;
-        int num2 = 0;
+        int num1;
+        int num2;
 
         if ((operatorIndex = klava.indexOf('+')) != -1) operator = '+';
         else if ((operatorIndex = klava.indexOf('-')) != -1) operator = '-';
@@ -43,11 +43,11 @@ public class NumOperator {
                 num2 = Integer.parseInt(numberRight);
             }
         } catch (Exception e) {
-            System.out.println("Ошибка! Введено неверное число.");
+            System.out.println("Ошибка! Используй только одну систему чисел");
             return null;
         }
 
-        if (!isRoman && (num1 < 0 || num1 > 10 || num2 < 0 || num2 > 10)) {
+        if (!isRoman && (num1 < 1 || num1 > 10 || num2 < 1 || num2 > 10)) {
             System.out.println("Ошибка! Используй числа от 1 до 10");
             return null;
         }
@@ -65,9 +65,7 @@ public class NumOperator {
             case '+': result = num1 + num2; break;
             case '-': result = num1 - num2; break;
             case '*': result = num1 * num2; break;
-            case '/':
-                if (num2 == 0) return "Я расскажу твоей математичке, что ты балуешься :<";
-                result = num1 / num2; break;
+            case '/': result = num1 / num2; break;
             default: return "Ошибка! Неизвестный оператор";
         }
 
